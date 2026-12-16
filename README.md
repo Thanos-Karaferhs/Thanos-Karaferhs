@@ -33,8 +33,9 @@ struct TK = {
 
 | 🛰️ Project | 🧬 What it does | 🔧 Stack |
 |:--|:--|:--|
-| **[Chess-gui-cpp](https://github.com/Thanos-Karaferhs/Chess-gui-cpp)** | Full chess GUI written from scratch, now getting dockerized | `C++` `SFML` `Docker` |
+| **[Chess-gui-cpp](https://github.com/Thanos-Karaferhs/Chess-gui-cpp)** | Full chess GUI written from scratch | `C++` `SFML` `Docker` |
 | **[CS MemViz](https://github.com/Thanos-Karaferhs/CS-MemViz)** | Visualizes pointers & data structures live: C tracker headers log to CSV, rendered with Dear ImGui | `C` `C++` `ImGui` `DX11` |
+| **[Solar System](https://solar-system-in-react.vercel.app/)** | 3D Solar System Visualization Built with React| `JSX` `HTML/CSS` | 
 | **[Custom Allocator](https://github.com/Thanos-Karaferhs/custom-memory-allocator-in-c)** | My own `malloc` / `free` / `realloc` built on `sbrk` & `mmap` | `C` `Linux` |
 | **[Shelf-It](https://github.com/Koutsourelis/Shelf-It)** | Hackathon team project: AI agent for supermarket shelves (Gen AI Summit) | `AI Agents` `Python` |
 
@@ -44,7 +45,7 @@ struct TK = {
 
 <div align="center">
 
-**// LANGUAGES**
+**LANGUAGES**
 
 ![C](https://img.shields.io/badge/C-0a0f14?style=for-the-badge&logo=c&logoColor=00F0FF)
 ![C++](https://img.shields.io/badge/C++-0a0f14?style=for-the-badge&logo=cplusplus&logoColor=FF2A6D)
@@ -54,7 +55,7 @@ struct TK = {
 ![HTML5](https://img.shields.io/badge/HTML5-0a0f14?style=for-the-badge&logo=html5&logoColor=FF2A6D)
 ![CSS3](https://img.shields.io/badge/CSS3-0a0f14?style=for-the-badge&logo=css&logoColor=00F0FF)
 
-**// SYSTEMS & TOOLS**
+**SYSTEMS & TOOLS**
 
 ![Linux](https://img.shields.io/badge/Linux-0a0f14?style=for-the-badge&logo=linux&logoColor=F9F002)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-0a0f14?style=for-the-badge&logo=ubuntu&logoColor=FF2A6D)
