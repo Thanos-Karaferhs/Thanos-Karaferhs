@@ -33,7 +33,6 @@ struct TK = {
 
 | 🛰️ Project | 🧬 What it does | 🔧 Stack |
 |:--|:--|:--|
-| **[Chess-gui-cpp](https://github.com/Thanos-Karaferhs/Chess-gui-cpp)** | Full chess GUI written from scratch | `C++` `SFML` `Docker` |
 | **[CS MemViz](https://github.com/Thanos-Karaferhs/CS-MemViz)** | Visualizes pointers & data structures live: C tracker headers log to CSV, rendered with Dear ImGui | `C` `C++` `ImGui` `DX11` |
 | **[Solar System](https://solar-system-in-react.vercel.app/)** | 3D Solar System Visualization Built with React| `JSX` `HTML/CSS` | 
 | **[Custom Allocator](https://github.com/Thanos-Karaferhs/custom-memory-allocator-in-c)** | My own `malloc` / `free` / `realloc` built on `sbrk` & `mmap` | `C` `Linux` |
