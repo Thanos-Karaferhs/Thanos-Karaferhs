@@ -46,12 +46,12 @@ while (true) {
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Thanos-Karaferhs/PROG-III-Guessing-Game"><img src="assets/mind-reader.svg" alt="Mind-Reader: terminal guessing game beside its one-neuron model" width="100%"/></a>
+<a href="https://github.com/Thanos-Karaferhs/Mind-Reader"><img src="assets/mind-reader.svg" alt="Mind-Reader: terminal guessing game beside its one-neuron model" width="100%"/></a>
 <h3>Mind-Reader</h3>
 <b>A guessing game that bets against you.</b>
 <p>Multiplayer over TCP. A single neuron, written from scratch in C, learns how you play and offers the bet that is worse for you. The house learns.</p>
 <p><img alt="C" src="https://img.shields.io/badge/C-13292d?style=flat&logo=c&logoColor=39c5bb"/> <img alt="TCP sockets" src="https://img.shields.io/badge/TCP_sockets-13292d?style=flat"/> <img alt="1 neuron" src="https://img.shields.io/badge/1_neuron-13292d?style=flat"/> <img alt="Linux" src="https://img.shields.io/badge/Linux-13292d?style=flat&logo=linux&logoColor=ffd166"/></p>
-<p><a href="https://github.com/Thanos-Karaferhs/PROG-III-Guessing-Game"><b>▶ Challenge the dealer</b></a> · Linux / WSL</p>
+<p><a href="https://github.com/Thanos-Karaferhs/Mind-Reader"><b>▶ Challenge the dealer</b></a> · Linux / WSL</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/Thanos-Karaferhs/custom-memory-allocator-in-c"><img src="assets/allocator.svg" alt="Animated heap with blocks being allocated, freed and reused" width="100%"/></a>
