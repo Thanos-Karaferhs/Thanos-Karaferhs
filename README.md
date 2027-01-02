@@ -1,7 +1,7 @@
 <!-- ═══════════════════ HEADER ═══════════════════ -->
 <div align="center">
 
-<img src="assets/banner.svg" alt="Thanos Karaferhs: jacked into the mainframe" width="100%"/>
+<img src="assets/neural-net.svg" alt="A notebook cell training a small neural network until it separates a spiral" width="100%"/>
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=22&duration=2800&pause=700&color=00F0FF&center=true&vCenter=true&width=650&lines=%3E+CS+%26+Telecom+student+%40+DIT%7CUTH;%3E+Linux+Lover;%3E+Math+nerd+%E2%88%91+%E2%88%AB+%E2%88%82;" alt="Typing SVG" />
@@ -9,7 +9,6 @@
 
 <br/>
 
-<a href="https://solar-system-in-react.vercel.app/"><img alt="Launch the Solar System demo" src="https://img.shields.io/badge/%E2%96%B6_LIVE_DEMO-SOLAR_SYSTEM-00F0FF?style=for-the-badge&labelColor=0a0f14"/></a>
 <img src="https://komarev.com/ghpvc/?username=Thanos-Karaferhs&color=ff2a6d&style=for-the-badge&label=NETRUNNERS+CONNECTED" />
 
 </div>
@@ -95,6 +94,7 @@ struct TK = {
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-0a0f14?style=for-the-badge&logo=ubuntu&logoColor=FF2A6D)
 ![Arch](https://img.shields.io/badge/Arch_Linux-0a0f14?style=for-the-badge&logo=archlinux&logoColor=00F0FF)
 ![Docker](https://img.shields.io/badge/Docker-0a0f14?style=for-the-badge&logo=docker&logoColor=00F0FF)
+![Jupyter](https://img.shields.io/badge/Jupyter-0a0f14?style=for-the-badge&logo=jupyter&logoColor=F37726)
 ![Git](https://img.shields.io/badge/Git-0a0f14?style=for-the-badge&logo=git&logoColor=FF2A6D)
 ![Bash](https://img.shields.io/badge/Bash-0a0f14?style=for-the-badge&logo=gnubash&logoColor=F9F002)
 ![CMake](https://img.shields.io/badge/CMake-0a0f14?style=for-the-badge&logo=cmake&logoColor=00F0FF)
