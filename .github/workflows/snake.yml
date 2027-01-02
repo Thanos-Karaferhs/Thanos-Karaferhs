@@ -1,4 +1,4 @@
-name: 🐍 Cyberpunk Snake
+name: Pixel contributions
 
 on:
   schedule:
@@ -15,12 +15,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate neon snake
+      - uses: actions/checkout@v4
+
+      - name: Draw this year's contributions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          year=$(date -u +%Y)
+          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" \
+            -F from="$year-01-01T00:00:00Z" -F to="$year-12-31T23:59:59Z" -f query='
+            query($login: String!, $from: DateTime!, $to: DateTime!) {
+              user(login: $login) {
+                contributionsCollection(from: $from, to: $to) {
+                  contributionCalendar { weeks { contributionDays { date contributionCount } } }
+                }
+              }
+            }' > days.json
+          python3 scripts/contributions.py days.json dist/contributions.svg
+
+      - name: Generate pixel snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-cyberpunk.svg?color_snake=#ff2a6d&color_dots=#161b22,#0b3d4a,#007a8a,#00b8cc,#00f0ff
+            dist/snake.svg?color_snake=#ef7d57&color_dots=#333c57,#257179,#38b764,#a7f070,#ffcd75
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
