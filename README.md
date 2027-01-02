@@ -1,21 +1,19 @@
 <!-- ═══════════════════ HEADER ═══════════════════ -->
 <div align="center">
 
-<img src="assets/neural-net.svg" alt="A notebook cell training a small neural network until it separates a spiral" width="100%"/>
+<img src="assets/neural-net.svg" alt="Pixel art of a small neural network learning to separate a spiral" width="100%"/>
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=22&duration=2800&pause=700&color=00F0FF&center=true&vCenter=true&width=650&lines=%3E+CS+%26+Telecom+student+%40+DIT%7CUTH;%3E+Linux+Lover;%3E+Math+nerd+%E2%88%91+%E2%88%AB+%E2%88%82;" alt="Typing SVG" />
-</a>
+<img src="assets/intro.svg" alt="CS and Telecom student at DIT UTH. Linux lover. Math nerd." width="100%"/>
 
 <br/>
 
-<img src="https://komarev.com/ghpvc/?username=Thanos-Karaferhs&color=ff2a6d&style=for-the-badge&label=NETRUNNERS+CONNECTED" />
+<img src="https://komarev.com/ghpvc/?username=Thanos-Karaferhs&color=ef7d57&style=flat-square&label=VISITORS" alt="Visitor count"/>
 
 </div>
 
 ---
 
-## 💫 `> whoami`
+<h2><img src="assets/h-whoami.svg" alt="Who am I" height="40"/></h2>
 
 ```c
 struct TK = {
@@ -29,24 +27,24 @@ struct TK = {
 
 ---
 
-## ⚡ `> ls ~/projects --featured`
+<h2><img src="assets/h-projects.svg" alt="Projects" height="40"/></h2>
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://solar-system-in-react.vercel.app/"><img src="assets/solar-system.jpg" alt="Solar System app: the sun and eight orbiting planets" width="100%"/></a>
+<a href="https://solar-system-in-react.vercel.app/"><img src="assets/solar-system.svg" alt="Solar System app: the sun and eight orbiting planets" width="100%"/></a>
 <h3>🪐 Solar System</h3>
 <b>Fly through the solar system in your browser.</b>
 <p>Eight planets orbit at their real relative speeds. Speed up time, pause it, or click a planet to inspect it in 3D.</p>
-<p><img alt="React" src="https://img.shields.io/badge/React-0a0f14?style=flat-square&logo=react&logoColor=00F0FF"/> <img alt="Three.js" src="https://img.shields.io/badge/Three.js-0a0f14?style=flat-square&logo=threedotjs&logoColor=F9F002"/> <img alt="Vite" src="https://img.shields.io/badge/Vite-0a0f14?style=flat-square&logo=vite&logoColor=FF2A6D"/></p>
+<p><img alt="React" src="https://img.shields.io/badge/React-1a1c2c?style=flat-square&logo=react&logoColor=41a6f6"/> <img alt="Three.js" src="https://img.shields.io/badge/Three.js-1a1c2c?style=flat-square&logo=threedotjs&logoColor=ffcd75"/> <img alt="Vite" src="https://img.shields.io/badge/Vite-1a1c2c?style=flat-square&logo=vite&logoColor=ef7d57"/></p>
 <p><a href="https://solar-system-in-react.vercel.app/"><b>▶ Launch the live demo</b></a> · <a href="https://github.com/Thanos-Karaferhs/Solar-System-in-react">Code</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Thanos-Karaferhs/CS-MemViz"><img src="assets/memviz.jpg" alt="CS-MemViz drawing a binary tree with 8 leaked blocks" width="100%"/></a>
+<a href="https://github.com/Thanos-Karaferhs/CS-MemViz"><img src="assets/memviz.svg" alt="CS-MemViz drawing a binary tree with 8 leaked blocks" width="100%"/></a>
 <h3>🧠 CS-MemViz</h3>
 <b>See your pointers. Catch your leaks.</b>
 <p>Open any <code>.c</code> file and it draws your linked lists and binary trees from real heap memory, flagging every block you forgot to <code>free</code>.</p>
-<p><img alt="C" src="https://img.shields.io/badge/C-0a0f14?style=flat-square&logo=c&logoColor=00F0FF"/> <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-0a0f14?style=flat-square&logo=cplusplus&logoColor=FF2A6D"/> <img alt="Dear ImGui" src="https://img.shields.io/badge/Dear_ImGui-0a0f14?style=flat-square"/> <img alt="DirectX 11" src="https://img.shields.io/badge/DirectX_11-0a0f14?style=flat-square"/></p>
+<p><img alt="C" src="https://img.shields.io/badge/C-1a1c2c?style=flat-square&logo=c&logoColor=41a6f6"/> <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-1a1c2c?style=flat-square&logo=cplusplus&logoColor=ef7d57"/> <img alt="Dear ImGui" src="https://img.shields.io/badge/Dear_ImGui-1a1c2c?style=flat-square"/> <img alt="DirectX 11" src="https://img.shields.io/badge/DirectX_11-1a1c2c?style=flat-square"/></p>
 <p><a href="https://github.com/Thanos-Karaferhs/CS-MemViz"><b>▶ Explore the project</b></a> · Windows</p>
 </td>
 </tr>
@@ -56,7 +54,7 @@ struct TK = {
 <h3>🎲 Mind-Reader</h3>
 <b>A guessing game that bets against you.</b>
 <p>Multiplayer over TCP. A single neuron, written from scratch in C, learns how you play and offers the bet that is worse for you.</p>
-<p><img alt="C" src="https://img.shields.io/badge/C-0a0f14?style=flat-square&logo=c&logoColor=00F0FF"/> <img alt="TCP sockets" src="https://img.shields.io/badge/TCP_sockets-0a0f14?style=flat-square"/> <img alt="1 neuron" src="https://img.shields.io/badge/1_neuron-0a0f14?style=flat-square"/> <img alt="Linux" src="https://img.shields.io/badge/Linux-0a0f14?style=flat-square&logo=linux&logoColor=F9F002"/></p>
+<p><img alt="C" src="https://img.shields.io/badge/C-1a1c2c?style=flat-square&logo=c&logoColor=41a6f6"/> <img alt="TCP sockets" src="https://img.shields.io/badge/TCP_sockets-1a1c2c?style=flat-square"/> <img alt="1 neuron" src="https://img.shields.io/badge/1_neuron-1a1c2c?style=flat-square"/> <img alt="Linux" src="https://img.shields.io/badge/Linux-1a1c2c?style=flat-square&logo=linux&logoColor=ffcd75"/></p>
 <p><a href="https://github.com/Thanos-Karaferhs/PROG-III-Guessing-Game"><b>▶ Challenge the dealer</b></a> · Linux / WSL</p>
 </td>
 <td width="50%" valign="top">
@@ -64,7 +62,7 @@ struct TK = {
 <h3>🧱 Custom Allocator</h3>
 <b>I rebuilt <code>malloc</code> to see how it works.</b>
 <p><code>malloc</code>, <code>free</code> and <code>realloc</code> from scratch on top of <code>sbrk</code>, with a terminal UI that shows the heap change live.</p>
-<p><img alt="C" src="https://img.shields.io/badge/C-0a0f14?style=flat-square&logo=c&logoColor=00F0FF"/> <img alt="Linux" src="https://img.shields.io/badge/Linux-0a0f14?style=flat-square&logo=linux&logoColor=F9F002"/> <img alt="ncurses" src="https://img.shields.io/badge/ncurses-0a0f14?style=flat-square"/></p>
+<p><img alt="C" src="https://img.shields.io/badge/C-1a1c2c?style=flat-square&logo=c&logoColor=41a6f6"/> <img alt="Linux" src="https://img.shields.io/badge/Linux-1a1c2c?style=flat-square&logo=linux&logoColor=ffcd75"/> <img alt="ncurses" src="https://img.shields.io/badge/ncurses-1a1c2c?style=flat-square"/></p>
 <p><a href="https://github.com/Thanos-Karaferhs/custom-memory-allocator-in-c"><b>▶ Read the code</b></a> · Linux</p>
 </td>
 </tr>
@@ -74,68 +72,62 @@ struct TK = {
 
 ---
 
-## 💻 `> cat tech_stack.cfg`
+<h2><img src="assets/h-stack.svg" alt="Tech stack" height="40"/></h2>
 
 <div align="center">
 
 **LANGUAGES**
 
-![C](https://img.shields.io/badge/C-0a0f14?style=for-the-badge&logo=c&logoColor=00F0FF)
-![C++](https://img.shields.io/badge/C++-0a0f14?style=for-the-badge&logo=cplusplus&logoColor=FF2A6D)
-![Java](https://img.shields.io/badge/Java-0a0f14?style=for-the-badge&logo=openjdk&logoColor=F9F002)
-![Python](https://img.shields.io/badge/Python-0a0f14?style=for-the-badge&logo=python&logoColor=00F0FF)
-![JavaScript](https://img.shields.io/badge/JavaScript-0a0f14?style=for-the-badge&logo=javascript&logoColor=F9F002)
-![HTML5](https://img.shields.io/badge/HTML5-0a0f14?style=for-the-badge&logo=html5&logoColor=FF2A6D)
-![CSS3](https://img.shields.io/badge/CSS3-0a0f14?style=for-the-badge&logo=css&logoColor=00F0FF)
+![C](https://img.shields.io/badge/C-1a1c2c?style=flat-square&logo=c&logoColor=41a6f6)
+![C++](https://img.shields.io/badge/C++-1a1c2c?style=flat-square&logo=cplusplus&logoColor=ef7d57)
+![Java](https://img.shields.io/badge/Java-1a1c2c?style=flat-square&logo=openjdk&logoColor=ffcd75)
+![Python](https://img.shields.io/badge/Python-1a1c2c?style=flat-square&logo=python&logoColor=41a6f6)
+![JavaScript](https://img.shields.io/badge/JavaScript-1a1c2c?style=flat-square&logo=javascript&logoColor=ffcd75)
+![HTML5](https://img.shields.io/badge/HTML5-1a1c2c?style=flat-square&logo=html5&logoColor=ef7d57)
+![CSS3](https://img.shields.io/badge/CSS3-1a1c2c?style=flat-square&logo=css&logoColor=41a6f6)
 
 **SYSTEMS & TOOLS**
 
-![Linux](https://img.shields.io/badge/Linux-0a0f14?style=for-the-badge&logo=linux&logoColor=F9F002)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-0a0f14?style=for-the-badge&logo=ubuntu&logoColor=FF2A6D)
-![Arch](https://img.shields.io/badge/Arch_Linux-0a0f14?style=for-the-badge&logo=archlinux&logoColor=00F0FF)
-![Docker](https://img.shields.io/badge/Docker-0a0f14?style=for-the-badge&logo=docker&logoColor=00F0FF)
-![Jupyter](https://img.shields.io/badge/Jupyter-0a0f14?style=for-the-badge&logo=jupyter&logoColor=F37726)
-![Git](https://img.shields.io/badge/Git-0a0f14?style=for-the-badge&logo=git&logoColor=FF2A6D)
-![Bash](https://img.shields.io/badge/Bash-0a0f14?style=for-the-badge&logo=gnubash&logoColor=F9F002)
-![CMake](https://img.shields.io/badge/CMake-0a0f14?style=for-the-badge&logo=cmake&logoColor=00F0FF)
+![Linux](https://img.shields.io/badge/Linux-1a1c2c?style=flat-square&logo=linux&logoColor=ffcd75)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-1a1c2c?style=flat-square&logo=ubuntu&logoColor=ef7d57)
+![Arch](https://img.shields.io/badge/Arch_Linux-1a1c2c?style=flat-square&logo=archlinux&logoColor=41a6f6)
+![Docker](https://img.shields.io/badge/Docker-1a1c2c?style=flat-square&logo=docker&logoColor=41a6f6)
+![Jupyter](https://img.shields.io/badge/Jupyter-1a1c2c?style=flat-square&logo=jupyter&logoColor=ef7d57)
+![Git](https://img.shields.io/badge/Git-1a1c2c?style=flat-square&logo=git&logoColor=ef7d57)
+![Bash](https://img.shields.io/badge/Bash-1a1c2c?style=flat-square&logo=gnubash&logoColor=ffcd75)
+![CMake](https://img.shields.io/badge/CMake-1a1c2c?style=flat-square&logo=cmake&logoColor=41a6f6)
 
 </div>
 
 ---
 
-## 📊 `> ./stats --neon`
+<h2><img src="assets/h-year.svg" alt="Contributions" height="40"/></h2>
+
+<img src="https://raw.githubusercontent.com/Thanos-Karaferhs/Thanos-Karaferhs/output/contributions.svg" alt="Pixel calendar of my contributions this year" width="100%"/>
+
+---
+
+<h2><img src="assets/h-stats.svg" alt="Stats" height="40"/></h2>
 
 <div align="center">
 
-<img height="180" src="https://github-readme-stats.shion.dev/api?username=Thanos-Karaferhs&show_icons=true&include_all_commits=true&count_private=true&bg_color=0a0f14&title_color=ff2a6d&text_color=00f0ff&icon_color=f9f002&border_color=00f0ff&ring_color=ff2a6d"/>
-<img height="180" src="https://github-readme-stats.shion.dev/api/top-langs/?username=Thanos-Karaferhs&layout=compact&include_all_commits=true&count_private=true&bg_color=0a0f14&title_color=ff2a6d&text_color=00f0ff&border_color=00f0ff"/>
+<img height="180" src="https://github-readme-stats.shion.dev/api?username=Thanos-Karaferhs&show_icons=true&include_all_commits=true&count_private=true&bg_color=1a1c2c&title_color=ef7d57&text_color=41a6f6&icon_color=ffcd75&border_color=41a6f6&ring_color=ef7d57&border_radius=0"/>
+<img height="180" src="https://github-readme-stats.shion.dev/api/top-langs/?username=Thanos-Karaferhs&layout=compact&include_all_commits=true&count_private=true&bg_color=1a1c2c&title_color=ef7d57&text_color=41a6f6&border_color=41a6f6&border_radius=0"/>
 
-<img src="https://streak-stats.demolab.com/?user=Thanos-Karaferhs&background=0A0F14&ring=FF2A6D&fire=F9F002&currStreakNum=00F0FF&sideNums=FF2A6D&currStreakLabel=00F0FF&sideLabels=FF2A6D&dates=8B9DAF&stroke=00F0FF&border=00F0FF"/>
-
-<img width="100%" alt="Contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=Thanos-Karaferhs&bg_color=0a0f14&color=00f0ff&line=ff2a6d&point=f9f002&area=true&area_color=ff2a6d&hide_border=true&custom_title=NEURAL%20ACTIVITY"/>
+<img src="https://streak-stats.demolab.com/?user=Thanos-Karaferhs&background=1a1c2c&ring=ef7d57&fire=ffcd75&currStreakNum=41a6f6&sideNums=ef7d57&currStreakLabel=41a6f6&sideLabels=ef7d57&dates=94b0c2&stroke=41a6f6&border=41a6f6&border_radius=0"/>
 
 </div>
 
 ---
 
-## 🐍 `> ./snake --eat-contributions`
+<h2><img src="assets/h-snake.svg" alt="Snake" height="40"/></h2>
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Thanos-Karaferhs/Thanos-Karaferhs/output/snake-cyberpunk.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Thanos-Karaferhs/Thanos-Karaferhs/output/snake-cyberpunk.svg" />
-  <img alt="cyberpunk contribution snake" src="https://raw.githubusercontent.com/Thanos-Karaferhs/Thanos-Karaferhs/output/snake-cyberpunk.svg" />
-</picture>
+<img src="https://raw.githubusercontent.com/Thanos-Karaferhs/Thanos-Karaferhs/output/snake.svg" alt="Pixel snake eating my contributions" width="100%"/>
 
 </div>
 
 ---
 
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=16&duration=3500&pause=1000&color=FF2A6D&center=true&vCenter=true&width=500&lines=%2F%2F+connection+stable.+thanks+for+visiting%2C+choom.;%2F%2F+wake+up%2C+samurai.+we+have+code+to+compile." />
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00f0ff,50:0d1b2a,100:ff2a6d&height=120&section=footer" width="100%"/>
-
-</div>
+<img src="assets/footer.svg" alt="Thanks for visiting!" width="100%"/>
