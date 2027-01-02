@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="A guessing game in a terminal next to the one-neuron model that picks the bet">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:16px;white-space:pre}.h{opacity:0}.l0{animation:l0 13s steps(1) infinite}@keyframes l0{0%{opacity:0}3.85%{opacity:1}100%{opacity:1}}.l1{animation:l1 13s steps(1) infinite}@keyframes l1{0%{opacity:0}10.00%{opacity:1}100%{opacity:1}}.l2{animation:l2 13s steps(1) infinite}@keyframes l2{0%{opacity:0}17.69%{opacity:1}100%{opacity:1}}.l3{animation:l3 13s steps(1) infinite}@keyframes l3{0%{opacity:0}23.85%{opacity:1}100%{opacity:1}}.l4{animation:l4 13s steps(1) infinite}@keyframes l4{0%{opacity:0}30.77%{opacity:1}100%{opacity:1}}.l5{animation:l5 13s steps(1) infinite}@keyframes l5{0%{opacity:0}38.46%{opacity:1}100%{opacity:1}}.l6{animation:l6 13s steps(1) infinite}@keyframes l6{0%{opacity:0}38.46%{opacity:1}100%{opacity:1}}.l7{animation:l7 13s steps(1) infinite}@keyframes l7{0%{opacity:0}50.77%{opacity:1}100%{opacity:1}}.l8{animation:l8 13s steps(1) infinite}@keyframes l8{0%{opacity:0}55.38%{opacity:1}100%{opacity:1}}.l9{animation:l9 13s steps(1) infinite}@keyframes l9{0%{opacity:0}64.62%{opacity:1}100%{opacity:1}}.l10{animation:l10 13s steps(1) infinite}@keyframes l10{0%{opacity:0}70.77%{opacity:1}100%{opacity:1}}@keyframes d{to{stroke-dashoffset:-28}}.w{animation:d 1s linear infinite}@keyframes n{50%{r:40px;fill-opacity:.45}}.n{animation:n 2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1.5" y="1.5" width="637" height="357" rx="12" fill="#0a0f14" stroke="#ff2a6d" stroke-width="2"/>
+<path d="M2 38H638" stroke="#ff2a6d" opacity=".5"/><circle cx="22" cy="20" r="6" fill="#ff2a6d"/><circle cx="42" cy="20" r="6" fill="#f9f002"/><circle cx="62" cy="20" r="6" fill="#00f0ff"/>
+<text x="320" y="26" text-anchor="middle" fill="#8b9daf">./client 127.0.0.1</text>
+<text x="24" y="70" fill="#fff" xml:space="preserve" class="l0">&gt; 50</text>
+<text x="24" y="96" fill="#00f0ff" xml:space="preserve" class="l1">Guess Higher, Current Score: 100</text>
+<text x="24" y="122" fill="#fff" xml:space="preserve" class="l2">&gt; 75</text>
+<text x="24" y="148" fill="#00f0ff" xml:space="preserve" class="l3">Guess Lower, Current Score: 100</text>
+<text x="24" y="174" fill="#8b9daf" xml:space="preserve" class="l4">  ...</text>
+<text x="24" y="200" fill="#f9f002" xml:space="preserve" class="l5">Dealer: double or nothing</text>
+<text x="24" y="226" fill="#f9f002" xml:space="preserve" class="l6">on this game? (y/n)</text>
+<text x="24" y="252" fill="#fff" xml:space="preserve" class="l7">&gt; y</text>
+<text x="24" y="278" fill="#f9f002" xml:space="preserve" class="l8">Dealer: deal! Keep guessing</text>
+<text x="24" y="304" fill="#fff" xml:space="preserve" class="l9">&gt; 63</text>
+<text x="24" y="330" fill="#3dff8f" xml:space="preserve" class="l10">You won the bet! Score: 200</text>
+<path class="w" d="M428 100L545 185" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="6 8"/><circle cx="428" cy="100" r="11" fill="#0a0f14" stroke="#00f0ff" stroke-width="2.5"/><text x="428" y="130" text-anchor="middle" fill="#8b9daf" style="font-size:14px">bias</text>
+<path class="w" d="M428 185L545 185" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="6 8"/><circle cx="428" cy="185" r="11" fill="#0a0f14" stroke="#00f0ff" stroke-width="2.5"/><text x="428" y="215" text-anchor="middle" fill="#8b9daf" style="font-size:14px">win rate</text>
+<path class="w" d="M428 270L545 185" stroke="#ff2a6d" stroke-width="2.5" stroke-dasharray="6 8"/><circle cx="428" cy="270" r="11" fill="#0a0f14" stroke="#00f0ff" stroke-width="2.5"/><text x="428" y="300" text-anchor="middle" fill="#8b9daf" style="font-size:14px">guesses</text>
+<circle class="n" cx="560" cy="185" r="34" fill="#ff2a6d" fill-opacity=".25" stroke="#ff2a6d" stroke-width="3"/><text x="560" y="193" text-anchor="middle" fill="#fff" style="font-size:26px">σ</text><text x="560" y="248" text-anchor="middle" fill="#ff2a6d" style="font-size:14px">win chance</text></svg>
