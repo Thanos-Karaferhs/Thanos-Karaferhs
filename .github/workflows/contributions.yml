@@ -1,4 +1,4 @@
-name: Pixel contributions
+name: Contributions network
 
 on:
   schedule:
@@ -33,13 +33,6 @@ jobs:
               }
             }' > days.json
           python3 scripts/contributions.py days.json dist/contributions.svg
-
-      - name: Generate pixel snake
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?color_snake=#ef7d57&color_dots=#333c57,#257179,#38b764,#a7f070,#ffcd75
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4

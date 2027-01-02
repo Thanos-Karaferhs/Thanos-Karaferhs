@@ -1,86 +1,119 @@
-"""Draw this year's GitHub contributions as a pixel-art calendar.
+"""Draw this year's GitHub contributions as a neural network.
+
+Months feed weekdays and weekdays feed the year, so every connection is a real
+number: August -> Sunday is what was contributed on Sundays in August.
 
 usage: contributions.py days.json out.svg
-days.json is the GraphQL answer requested in .github/workflows/snake.yml
+days.json is the GraphQL answer requested in .github/workflows/contributions.yml
 """
 import datetime as dt
 import json
+import math
 import sys
 
-# classic 5x7 bitmap font: one byte per column, lowest bit on top
-FONT = dict(zip(map(chr, range(32, 127)), """
-0000000000 00005F0000 0007000700 147F147F14 242A7F2A12 2313086462 3649562050 0008070300 001C224100 0041221C00
-2A1C7F1C2A 08083E0808 0080703000 0808080808 0000606000 2010080402 3E5149453E 00427F4000 7249494946 2141494D33
-1814127F10 2745454539 3C4A494931 4121110907 3649494936 464949291E 0000140000 0040340000 0008142241 1414141414
-0041221408 0201590906 3E415D594E 7C1211127C 7F49494936 3E41414122 7F4141413E 7F49494941 7F09090901 3E41415173
-7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F021C027F 7F0408107F 3E4141413E 7F09090906 3E4151215E
-7F09192946 2649494932 03017F0103 3F4040403F 1F2040201F 3F4038403F 6314081463 0304780403 6159494D43 007F414141
-0204081020 004141417F 0402010204 4040404040 0003070800 2054547840 7F28444438 3844444428 384444287F 3854545418
-00087E0902 18A4A49C78 7F08040478 00447D4000 2040403D00 7F10284400 00417F4000 7C04780478 7C08040478 3844444438
-FC18242418 18242418FC 7C08040408 4854545424 04043F4424 3C4040207C 1C2040201C 3C4030403C 4428102844 4C9090907C
-4464544C44 0008364100 0000770000 0041360800 0201020402""".split()))
-FONT["∑"], FONT["∫"], FONT["∂"] = "6355494141", "20407E0102", "324949493E"
+WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+INK, MUTED, FAINT = "#eaf4f1", "#8fa9a8", "#54716f"
+PAPER, PANEL, LINE = "#0d1b1e", "#13292d", "#2b464b"
+TEAL, PINK = "#39c5bb", "#ff5c7a"
+W, H, TOP, STEP = 1200, 600, 122, 38
+MONTH_X, DAY_X, DAY_W, ORB = 128, 560, 124, (985, 331, 104)
+
+STYLE = f"""
+text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;fill:{INK}}}
+.link{{fill:none;stroke-linecap:round}}
+.flow{{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:1 59;animation:flow 2.4s linear infinite}}
+.spin{{transform-origin:{ORB[0]}px {ORB[1]}px;animation:spin 60s linear infinite}}
+@keyframes flow{{to{{stroke-dashoffset:-60}}}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+"""
 
 
-def cells(points):
-    """Merge (x, y) pixels into one SVG path, a run at a time."""
-    rows = {}
-    for x, y in set(points):
-        rows.setdefault(y, []).append(x)
-    path = ""
-    for y, xs in sorted(rows.items()):
-        xs.sort()
-        start = prev = xs[0]
-        for x in xs[1:] + [None]:
-            if x is None or x != prev + 1:
-                path += f"M{start} {y}h{prev - start + 1}v1H{start}z"
-                start = x
-            prev = x
-    return path
+def squared_paper(w, h):
+    """Background like a maths notebook."""
+    lines = "".join(f"M{x} 0V{h}" for x in range(20, w, 20)) + "".join(f"M0 {y}H{w}" for y in range(20, h, 20))
+    return f'<rect width="{w}" height="{h}" fill="{PAPER}"/><path d="{lines}" stroke="#15282c"/>'
 
 
-def text(s, x, y, color, extra=""):
-    pts = [(x + i * 6 + c, y + r) for i, ch in enumerate(s) for c in range(5) for r in range(8)
-           if int(FONT[ch][c * 2:c * 2 + 2], 16) >> r & 1]
-    return f'<path fill="{color}" d="{cells(pts)}"{extra}/>' if pts else ""
+def curve(x0, y0, x1, y1):
+    bend = (x1 - x0) * .5
+    return f"M{x0} {y0:.1f}C{x0 + bend:.0f} {y0:.1f} {x1 - bend:.0f} {y1:.1f} {x1} {y1:.1f}"
 
 
-def box(x, y, w, h, fill, edge):
-    """Panel with a one pixel border and clipped corners."""
-    return (f'<path fill="{edge}" d="M{x+1} {y}h{w-2}v1h1v{h-2}h-1v1h-{w-2}v-1h-1v-{h-2}h1z"/>'
-            f'<rect x="{x+1}" y="{y+1}" width="{w-2}" height="{h-2}" fill="{fill}"/>')
-
-
-NIGHT, EDGE, EMPTY, FUTURE = "#1a1c2c", "#566c86", "#333c57", "#232840"
-WHITE, GREY, GOLD = "#f4f4f4", "#94b0c2", "#ffcd75"
-LEVELS = [(10, "#ffcd75"), (6, "#a7f070"), (3, "#38b764"), (1, "#257179")]
+def label(x, y, s, size, color=INK, anchor="start", weight=400, spacing=0):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" letter-spacing="{spacing}" '
+            f'text-anchor="{anchor}" style="fill:{color}">{s}</text>')
 
 
 def draw(counts, year, today):
-    first = dt.date(year, 1, 1)
-    days = (dt.date(year + 1, 1, 1) - first).days
-    shift = (first.weekday() + 1) % 7  # weeks start on Sunday, like GitHub
-    total = sum(n for d, n in counts.items() if d.year == year and d <= today)
-    out, groups = [box(0, 0, 300, 76, NIGHT, EDGE)], {}
-    out.append(text(str(year), 10, 8, GOLD))
-    out.append(text(f"{total} contribution{'' if total == 1 else 's'}", 40, 8, WHITE))
-    day_no = f"day {(today - first).days + 1}/{days}"
-    out.append(text(day_no, 291 - len(day_no) * 6, 8, GREY))
-    for i in range(days):
-        d = first + dt.timedelta(i)
-        x, y = 14 + (i + shift) // 7 * 5 + 3, 33 + (i + shift) % 7 * 5
-        if d.day == 1:
-            out.append(text(d.strftime("%b"), x, 22, GREY))
-        n = counts.get(d, 0)
-        color = FUTURE if d > today else next((c for least, c in LEVELS if n >= least), EMPTY)
-        groups.setdefault(color, []).append(f"M{x} {y}h4v4h-4z")
-        if d == today:
-            out.append(f'<path class="now" fill="{WHITE}" d="M{x-1} {y-1}h6v6h-6zM{x} {y}v4h4v-4z" fill-rule="evenodd"/>')
-    out += [f'<path fill="{c}" d="{"".join(p)}"/>' for c, p in groups.items()]
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 76" shape-rendering="crispEdges" role="img" '
-            f'aria-label="{total} contributions in {year}"><style>.now{{animation:b 1.2s steps(1) infinite}}'
-            "@keyframes b{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.now{animation:none}}</style>"
-            + "".join(out) + "</svg>")
+    weight = [[0] * 7 for _ in range(12)]
+    for d, n in counts.items():
+        if d.year == year and d <= today:
+            weight[d.month - 1][(d.weekday() + 1) % 7] += n
+    months, days = [sum(r) for r in weight], [sum(c) for c in zip(*weight)]
+    total, ox, oy, radius = sum(days), *ORB
+    length = (dt.date(year + 1, 1, 1) - dt.date(year, 1, 1)).days
+    day_no = (today - dt.date(year, 1, 1)).days + 1
+    month_y = [TOP + i * STEP for i in range(12)]
+    day_y = [oy + (i - 3) * 66 for i in range(7)]
+
+    # each connection lands on its own port, so lines stay apart instead of piling up
+    links = []
+    for m in range(12):
+        for d in range(7):
+            path = curve(MONTH_X + 12, month_y[m] + (d - 3) * 1.6, DAY_X, day_y[d] + (m - 5.5) * 2.6)
+            links.append((weight[m][d], max(map(max, weight)), path))
+    for d in range(7):
+        angle = math.radians(180 + (d - 3) * 15)
+        end = ox + (radius + 4) * math.cos(angle), oy - (radius + 4) * math.sin(angle)
+        links.append((days[d], max(days), curve(DAY_X + DAY_W, day_y[d], round(end[0]), end[1])))
+
+    idle, lines, flow = "", "", ""
+    for n, most, path in sorted(links, key=lambda k: k[0] / max(k[1], 1)):
+        if not n:
+            idle += path
+            continue
+        share = n / most
+        paint = PINK if share == 1 else TEAL
+        width = 1.2 + 4.3 * share
+        lines += f'<path class="link" d="{path}" stroke="{paint}" stroke-width="{width:.1f}" opacity="{.35 + .65 * share:.2f}"/>'
+        if share >= .3:
+            flow += f'<path class="flow" d="{path}" stroke-width="{width * .8 + .8:.1f}" style="animation-delay:-{len(flow) % 23 / 10}s"/>'
+
+    # the README wire enters above January and leaves from the total
+    wires = (f"M{MONTH_X} 0V{month_y[-1]}", f"M{ox + radius} {oy}C{ox + radius + 46} {oy} 1130 {oy + 70} 1130 {H}")
+    nodes = "".join(f'<path class="link" d="{w}" stroke="{TEAL}" stroke-width="3.5"/><path class="flow" d="{w}" stroke-width="4"/>' for w in wires)
+    for m, y in enumerate(month_y):
+        begun, share = dt.date(year, m + 1, 1) <= today, months[m] / max(1, max(months))
+        nodes += label(MONTH_X - 24, y + 7, dt.date(year, m + 1, 1).strftime("%b"), 21, INK if months[m] else MUTED if begun else FAINT, "end")
+        nodes += f'<circle cx="{MONTH_X}" cy="{y}" r="11" fill="{PAPER}" stroke="{TEAL if months[m] else FAINT}" stroke-width="1.5"/>'
+        if months[m]:
+            nodes += f'<circle cx="{MONTH_X}" cy="{y}" r="{3.5 + 4 * share:.1f}" fill="{PINK if share == 1 else TEAL}"/>'
+    for d, y in enumerate(day_y):
+        on, best = days[d] > 0, days[d] == max(days) > 0
+        nodes += (f'<rect x="{DAY_X}" y="{y - 22}" width="{DAY_W}" height="44" rx="22" fill="{PANEL}" '
+                  f'stroke="{PINK if best else TEAL if on else FAINT}" stroke-width="1.5" stroke-opacity="{1 if on else .7}"/>')
+        nodes += label(DAY_X + 20, y + 7, WEEKDAYS[d], 20, INK if on else MUTED)
+        nodes += label(DAY_X + DAY_W - 20, y + 7, days[d], 20, PINK if best else TEAL if on else FAINT, "end", 600)
+
+    around = 2 * math.pi * (radius + 1)
+    orb = (f'<circle class="spin" cx="{ox}" cy="{oy}" r="{radius + 16}" fill="none" stroke="{TEAL}" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 9"/>'
+           f'<circle cx="{ox}" cy="{oy}" r="{radius}" fill="{PANEL}"/>'
+           f'<circle cx="{ox}" cy="{oy}" r="{radius + 1}" fill="none" stroke="{FAINT}" stroke-opacity=".6" stroke-width="4"/>'
+           f'<circle cx="{ox}" cy="{oy}" r="{radius + 1}" fill="none" stroke="{PINK}" stroke-width="4" stroke-linecap="round" '
+           f'stroke-dasharray="{around * day_no / length:.1f} {around:.1f}" transform="rotate(-90 {ox} {oy})"/>'
+           + label(ox, oy + 16, total, 76, INK, "middle", 300) + label(ox, oy + 48, "contribution" + "s" * (total != 1), 19, MUTED, "middle")
+           + label(ox, oy + radius + 64, f"day {day_no} of {length}", 19, MUTED, "middle"))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{total} contribution{'s' * (total != 1)} in {year}, drawn as a neural network from months to weekdays to the year">
+<defs><clipPath id="card"><rect width="{W}" height="{H}" rx="14"/></clipPath></defs>
+<style>{STYLE}</style>
+<g clip-path="url(#card)">{squared_paper(W, H)}
+{label(164, 62, year, 38, INK, weight=300, spacing=2)}
+<path class="link" d="{idle}" stroke="{LINE}" stroke-width="1" opacity=".6"/>
+{lines}{flow}{nodes}{orb}</g>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13" fill="none" stroke="{LINE}" stroke-width="2"/>
+</svg>"""
 
 
 if __name__ == "__main__":
